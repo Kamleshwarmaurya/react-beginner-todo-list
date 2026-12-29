@@ -6,24 +6,20 @@ import type { Todo } from './types';
 export default function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
 
-  // TODO 6: add a new todo immutably: [...prev, { id: crypto.randomUUID(), text, done: false }].
   function addTodo(text: string) {
-    void text;
-    void setTodos;
+    setTodos((prev) => [...prev, { id: crypto.randomUUID(), text, done: false }]);
   }
 
-  // TODO 7: flip `done` for the matching id with prev.map(...), returning a NEW object for that todo.
   function toggleTodo(id: string) {
-    void id;
+    setTodos((prev) => prev.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo)));
   }
 
-  // TODO 8: remove the matching todo with prev.filter(...).
   function deleteTodo(id: string) {
-    void id;
+    setTodos((prev) => prev.filter((todo) => todo.id !== id));
   }
 
-  // TODO 9: count the todos whose `done` is true.
-  const doneCount = 0;
+  // Derived from state during render, so it can never get out of sync.
+  const doneCount = todos.filter((todo) => todo.done).length;
 
   return (
     <main className="min-h-screen bg-slate-100 px-4 py-10">
@@ -32,12 +28,6 @@ export default function App() {
         <p className="mt-1 text-sm text-slate-600">
           Add todos with Enter or the Add button, tick them off and delete them, all with immutable
           state updates.
-        </p>
-
-        {/* TODO: remove this note once adding todos works. */}
-        <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
-          Starter: adding does nothing yet. Work through the TODOs in <code>src/App.tsx</code>,{' '}
-          <code>TodoForm.tsx</code> and <code>TodoItem.tsx</code>.
         </p>
 
         <TodoForm onAdd={addTodo} />

@@ -1,17 +1,18 @@
-import type { FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 
 interface TodoFormProps {
   onAdd: (text: string) => void;
 }
 
 export default function TodoForm({ onAdd }: TodoFormProps) {
-  // TODO 1: make the input controlled: keep its text in useState and pass value + onChange.
+  const [text, setText] = useState('');
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); // a form submit (Enter or the Add button) must not reload the page
-    // TODO 2: trim the text. If it is empty, do nothing.
-    //         Otherwise call onAdd(trimmedText) and clear the input.
-    void onAdd;
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    onAdd(trimmed);
+    setText('');
   }
 
   return (
@@ -22,6 +23,8 @@ export default function TodoForm({ onAdd }: TodoFormProps) {
       <input
         id="new-todo"
         type="text"
+        value={text}
+        onChange={(event) => setText(event.target.value)}
         placeholder="What needs doing?"
         autoComplete="off"
         className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
